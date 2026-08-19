@@ -2,13 +2,15 @@
 
 SuperSent 是一款原生 macOS 菜单栏内容快捷发送工具。它把常用文本、图片、视频、文件和变量模板整理成可搜索的本地内容库，并通过全局快捷键快速复制或粘贴到当前应用。
 
-[访问官网](https://supersent-website.pages.dev/) · [下载最新正式版](https://github.com/SilnoGM/SuperSent-Releases/releases/latest) · [查看 v1.1.0 发布说明](https://github.com/SilnoGM/SuperSent-Releases/releases/tag/v1.1.0) · [反馈问题](https://github.com/SilnoGM/SuperSent-Releases/issues)
+[访问官网](https://supersent-website.pages.dev/) · [下载最新正式版](https://github.com/SilnoGM/SuperSent-Releases/releases/latest) · [查看 v1.2.2 发布说明](https://github.com/SilnoGM/SuperSent-Releases/releases/tag/v1.2.2) · [反馈问题](https://github.com/SilnoGM/SuperSent-Releases/issues)
 
 ## 当前版本
 
-SuperSent v1.1.0 在分类与条目之间增加了可选分组层级。同一分类可以继续按安装、教程、效果展示、参数信息等用途整理内容；历史条目会完整保留，并默认归入“未分组”。
+当前正式版为 **SuperSent v1.2.2 (Build 7)**。本次更新修复了搜索面板中 `Option+Enter`“仅复制”快捷键无响应的问题：普通内容会写入系统剪贴板并关闭搜索面板，不会切换到原应用或自动发送 `Command+V`。
 
-安装更新只替换应用程序本身，不会删除现有分类、条目、数据库或受管资源。
+`Enter` 发送并粘贴的行为保持不变。组合内容继续使用引导式发送；在组合内容上按 `Option+Enter` 时，预览区会提示使用 `Enter`，避免多个内容块互相覆盖剪贴板。
+
+安装更新只替换应用程序本身，不会删除现有分类、分组、条目、数据库或受管资源。
 
 ## 界面预览
 
@@ -34,6 +36,7 @@ SuperSent v1.1.0 在分类与条目之间增加了可选分组层级。同一分
 
 - 原生 macOS 菜单栏运行，使用 `⌘⇧Space` 快速唤起。
 - 支持文本、图片、视频、普通文件和变量模板。
+- 支持由文字、图片和视频组成的有序组合内容，并通过引导面板逐块发送。
 - 支持“分类 → 可选分组 → 条目”的内容层级，并保留未分组条目入口。
 - 支持分组新建、重命名、上移、下移和空分组删除；非空分组不会被误删。
 - 条目编辑器只展示当前分类下的有效分组，切换分类时自动清理失效归属。
@@ -41,12 +44,24 @@ SuperSent v1.1.0 在分类与条目之间增加了可选分组层级。同一分
 - 搜索结果预览显示“分类 / 分组”路径，不改变原有搜索命中、评分和排序。
 - 主窗口与搜索面板均可直接播放视频，不自动播放，离开预览后自动暂停。
 - 变量模板使用 `{变量名:提示文字}` 语法，发送前逐项填写。
-- `Enter` 复制并自动粘贴，`Option + Enter` 仅复制，方向键切换结果。
+- `Enter` 复制并自动粘贴，`Option+Enter` 仅复制，方向键切换结果。
 - 导入资源保存前可重命名，保留原扩展名并阻止同名覆盖。
+
+## 快捷键
+
+| 操作 | 快捷键 | 行为 |
+| --- | --- | --- |
+| 打开或关闭搜索面板 | `Command+Shift+Space` | 全局打开或关闭搜索面板 |
+| 移动选择 | `↑` / `↓` | 切换当前搜索结果 |
+| 发送 | `Enter` | 写入剪贴板并尝试粘贴；组合内容进入引导式发送 |
+| 仅复制 | `Option+Enter` | 普通内容只写入剪贴板，不发送 `Command+V` |
+| 关闭面板 | `Esc` | 关闭搜索面板并返回原应用 |
+
+“仅复制”不需要辅助功能权限。组合内容不会被降级为只复制第一块，而会保留当前选择并提示进入引导式发送。
 
 ## 安装与更新
 
-1. 下载 [SuperSent-1.1.0.dmg](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.1.0/SuperSent-1.1.0.dmg)。
+1. 下载 [SuperSent-1.2.2.dmg](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.2.2/SuperSent-1.2.2.dmg)。
 2. 打开 DMG，将 `SuperSent.app` 拖入 `Applications`。
 3. 从“应用程序”启动 SuperSent；启动后它常驻菜单栏。
 4. 如需自动粘贴，请在“系统设置 → 隐私与安全性 → 辅助功能”中允许 SuperSent。
@@ -55,6 +70,18 @@ SuperSent v1.1.0 在分类与条目之间增加了可选分组层级。同一分
 
 安装包已使用 Apple Developer ID 签名、通过 Apple 公证并装订公证票据，可由 macOS Gatekeeper 正常验证。
 
+DMG SHA-256：
+
+```text
+2a119a12b497a8b6e3307bdf84ddecf2ed4e62f6111b6e86eeb4eb90993c5358
+```
+
+也可以下载 [SHA256SUMS](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.2.2/SHA256SUMS)，或在终端执行：
+
+```bash
+shasum -a 256 ~/Downloads/SuperSent-1.2.2.dmg
+```
+
 ## 系统要求
 
 - macOS 13 Ventura 或更高版本
@@ -62,7 +89,7 @@ SuperSent v1.1.0 在分类与条目之间增加了可选分组层级。同一分
 
 ## 本地数据与权限
 
-SuperSent v1.1.0 无需账户。内容数据库与导入资源保存在当前 Mac 的 `Application Support/SuperSent` 目录，不提供云同步，也不使用分析或追踪服务。
+SuperSent 无需账户。内容数据库与导入资源保存在当前 Mac 的 `Application Support/SuperSent` 目录，不提供云同步，也不使用分析或追踪服务。
 
 全局搜索快捷键不需要辅助功能权限；只有向其他应用自动发送 `⌘V` 时需要该权限。即使未授权，内容仍会先复制到系统剪贴板，可手动粘贴。
 
