@@ -1,100 +1,81 @@
 # SuperSent
 
-SuperSent 是一款原生 macOS 菜单栏内容快捷发送工具。它把常用文本、图片、视频、文件和变量模板整理成可搜索的本地内容库，并通过全局快捷键快速复制或粘贴到当前应用。
+SuperSent 是一款面向 macOS 与 Windows 的本地内容快捷发送工具。它把常用文本、图片、视频、文件和变量模板整理成可搜索的内容库，并通过全局快捷键快速复制或粘贴到当前应用。
 
-[访问官网](https://supersent-website.pages.dev/) · [下载最新正式版](https://github.com/SilnoGM/SuperSent-Releases/releases/latest) · [查看 v1.2.3 发布说明](https://github.com/SilnoGM/SuperSent-Releases/releases/tag/v1.2.3) · [反馈问题](https://github.com/SilnoGM/SuperSent-Releases/issues)
+[访问官网](https://supersent-website.pages.dev/) · [下载最新正式版](https://github.com/SilnoGM/SuperSent-Releases/releases/latest) · [查看 v1.3.0 发布说明](https://github.com/SilnoGM/SuperSent-Releases/releases/tag/v1.3.0) · [反馈问题](https://github.com/SilnoGM/SuperSent-Releases/issues)
 
 ## 当前版本
 
-当前正式版为 **SuperSent v1.2.3 (Build 8)**。本次更新修复了搜索结果列表在鼠标操作后的焦点与执行问题：单击结果后可直接按 `Enter` 执行当前条目，双击结果会产生与 `Enter` 相同的效果。
+当前正式版为 **SuperSent v1.3.0**：macOS Build 9，Windows Build 2。
 
-搜索框重新获得焦点时，光标会停在查询词末尾，不再默认全选并覆盖原内容；中文和 Emoji 查询也会使用正确的光标位置。双击列表空白区域不会误执行此前选中的条目。
+SuperSent v1.3.0 是首个 macOS 与 Windows 使用同一产品版本号的双平台候选版本。两个客户端共享内容管理与快捷搜索理念，但使用独立的本地数据目录、构建号、安装资产和应用内更新 feed。
 
-安装更新只替换应用程序本身，不会删除现有分类、分组、条目、数据库或受管资源。
+## 下载与安装
 
-## 界面预览
+### macOS
 
-### 分类与分组
-
-分类侧栏支持展开分组并显示条目数量。可以新建、重命名、排序和删除空分组；从分组节点新建内容时，会自动继承对应分类与分组。
-
-![SuperSent 内容管理主窗口，测试设备分类包含安装、教程、效果展示和参数信息分组](https://supersent-website.pages.dev/assets/SuperSent-category-groups-test-device.png)
-
-### 全局搜索与实时预览
-
-按 `⌘⇧Space` 从任意应用唤起搜索面板。标题、正文、标签、别名和拼音首字母均可检索，右侧同步展示完整内容及“分类 / 分组”路径。
-
-![SuperSent 全局搜索面板](https://supersent-website.pages.dev/assets/SuperSent-search-panel-1.1.0.png)
-
-### 文件保存前重命名
-
-导入图片、视频或普通文件时可先修改文件名。扩展名保持不变；若目标名称已存在，SuperSent 会明确提示且不会覆盖原文件。
-
-![SuperSent 文件重命名](https://supersent-website.pages.dev/assets/SuperSent-file-rename.png)
-
-## 主要功能
-
-- 原生 macOS 菜单栏运行，使用 `⌘⇧Space` 快速唤起。
-- 支持文本、图片、视频、普通文件和变量模板。
-- 支持由文字、图片和视频组成的有序组合内容，并通过引导面板逐块发送。
-- 支持“分类 → 可选分组 → 条目”的内容层级，并保留未分组条目入口。
-- 支持分组新建、重命名、上移、下移和空分组删除；非空分组不会被误删。
-- 条目编辑器只展示当前分类下的有效分组，切换分类时自动清理失效归属。
-- 支持标题、正文、标签、别名和拼音首字母组合检索。
-- 搜索结果预览显示“分类 / 分组”路径，不改变原有搜索命中、评分和排序。
-- 单击搜索结果后可直接按 `Enter`，双击搜索结果等同 `Enter`；搜索光标保持在查询词末尾。
-- 主窗口与搜索面板均可直接播放视频，不自动播放，离开预览后自动暂停。
-- 变量模板使用 `{变量名:提示文字}` 语法，发送前逐项填写。
-- `Enter` 复制并自动粘贴，`Option+Enter` 仅复制，方向键切换结果。
-- 导入资源保存前可重命名，保留原扩展名并阻止同名覆盖。
-
-## 快捷键
-
-| 操作 | 快捷键 | 行为 |
-| --- | --- | --- |
-| 打开或关闭搜索面板 | `Command+Shift+Space` | 全局打开或关闭搜索面板 |
-| 移动选择 | `↑` / `↓` | 切换当前搜索结果 |
-| 发送 | `Enter` | 写入剪贴板并尝试粘贴；组合内容进入引导式发送 |
-| 鼠标执行 | 双击搜索结果 | 与 `Enter` 相同，执行被双击的结果 |
-| 仅复制 | `Option+Enter` | 普通内容只写入剪贴板，不发送 `Command+V` |
-| 关闭面板 | `Esc` | 关闭搜索面板并返回原应用 |
-
-“仅复制”不需要辅助功能权限。组合内容不会被降级为只复制第一块，而会保留当前选择并提示进入引导式发送。
-
-## 安装与更新
-
-1. 下载 [SuperSent-1.2.3.dmg](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.2.3/SuperSent-1.2.3.dmg)。
+1. 下载 [SuperSent-1.3.0.dmg](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.3.0/SuperSent-1.3.0.dmg)。
 2. 打开 DMG，将 `SuperSent.app` 拖入 `Applications`。
-3. 从“应用程序”启动 SuperSent；启动后它常驻菜单栏。
-4. 如需自动粘贴，请在“系统设置 → 隐私与安全性 → 辅助功能”中允许 SuperSent。
+3. 从“应用程序”启动；如需自动粘贴，再按系统提示授予辅助功能权限。
 
-已安装用户也可以从菜单栏选择“检查更新…”。升级不会清理现有数据库与导入资源。
-
-安装包已使用 Apple Developer ID 签名、通过 Apple 公证并装订公证票据，可由 macOS Gatekeeper 正常验证。
+macOS 安装包已使用 Apple Developer ID 签名、通过 Apple 公证并装订公证票据。
 
 DMG SHA-256：
 
 ```text
-2839342bf3041e73e8570c2c4b499c70891ff5dda7981c41dff8166411e383f7
+f57362a7eafe7f88a902e6d020dc8dda592224eeecd7ec9531e63192a90334ad
 ```
 
-也可以下载 [SHA256SUMS](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.2.3/SHA256SUMS)，或在终端执行：
+### Windows
 
-```bash
-shasum -a 256 ~/Downloads/SuperSent-1.2.3.dmg
+- 推荐安装：[SuperSent-1.3.0-windows-x64-Setup.exe](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.3.0/SuperSent-1.3.0-windows-x64-Setup.exe)
+- 便携包：[SuperSent-1.3.0-windows-x64-Portable.zip](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.3.0/SuperSent-1.3.0-windows-x64-Portable.zip)
+
+Windows 安装包当前未进行代码签名。首次运行时，Windows 可能显示 SmartScreen 或“未知发布者”提示；请只从本仓库下载，并在运行前核对 SHA-256。SHA-256 可以证明下载文件与发布文件一致，但不能证明发布者身份。
+
+Setup SHA-256：
+
+```text
+eb701703305ba16c075e7ee0d13b4deedaf3ff38a2b90e1349da67f5fbd4bb89
 ```
+
+Portable SHA-256：
+
+```text
+582143cc16d2024723eb56fc3416bd896d39853693db70162787164f877b2dad
+```
+
+完整校验列表见 [SHA256SUMS](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.3.0/SHA256SUMS)。Windows 用户也可以执行：
+
+```powershell
+Get-FileHash "$HOME\Downloads\SuperSent-1.3.0-windows-x64-Setup.exe" -Algorithm SHA256
+```
+
+## 主要功能
+
+- 支持文本、图片、视频、普通文件、变量模板和组合内容。
+- 支持“分类 → 可选分组 → 条目”的内容层级与全局搜索。
+- 支持标题、正文、标签、别名、多关键词 AND、中文拼音与首字母检索。
+- `Enter` 复制并尝试自动粘贴，平台对应的仅复制快捷键不会向前台应用发送粘贴操作。
+- 用户数据与导入资源仅保存在本机，不要求账户或云端同步。
+
+## 更新与平台隔离
+
+- macOS 使用签名 Sparkle appcast，只接收 macOS 更新说明和 Apple 安装资产。
+- Windows 使用 Velopack `win-x64` channel，只接收 Windows 更新说明和 Windows x64 资产。
+- 两个平台共享同一个产品版本号，但各自维护独立内部 Build，不读取、迁移或关联另一系统的数据。
 
 ## 系统要求
 
-- macOS 13 Ventura 或更高版本
-- Apple Silicon Mac（M1 或更新芯片）
+- macOS 13 Ventura 或更高版本，Apple Silicon Mac（M1 或更新芯片）
+- Windows 10 20H2（Build 19042）或更高版本，x64 系统
 
 ## 本地数据与权限
 
-SuperSent 无需账户。内容数据库与导入资源保存在当前 Mac 的 `Application Support/SuperSent` 目录，不提供云同步，也不使用分析或追踪服务。
+SuperSent 无需账户，也不使用分析或追踪服务。macOS 数据保存在 `~/Library/Application Support/SuperSent`；Windows 首次启动时由用户选择独立数据目录，配置只记录在当前 Windows 用户的 `%APPDATA%\SuperSent` 下。两个系统的数据彼此独立，不进行自动迁移。
 
-全局搜索快捷键不需要辅助功能权限；只有向其他应用自动发送 `⌘V` 时需要该权限。即使未授权，内容仍会先复制到系统剪贴板，可手动粘贴。
+全局搜索快捷键本身不要求读取另一平台的数据。只有向其他应用自动粘贴时，系统可能要求相应的自动化或辅助功能权限；即使未授权，内容仍会先复制到系统剪贴板，可手动粘贴。
 
 ## 发布仓库说明
 
-此公开仓库仅用于发布 SuperSent 正式二进制安装包、校验文件、版本说明与产品截图，不包含应用源代码。公开可见不代表授予源代码或二进制的修改、再分发许可。
+此公开仓库仅用于发布 SuperSent 正式二进制安装包、更新资产、校验文件、版本说明与产品截图，不包含应用源代码。公开可见不代表授予源代码或二进制的修改、再分发许可。
