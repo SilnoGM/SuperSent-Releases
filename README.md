@@ -2,19 +2,19 @@
 
 SuperSent 是一款面向 macOS 与 Windows 的本地内容快捷发送工具。它把常用文本、图片、视频、文件和变量模板整理成可搜索的内容库，并通过全局快捷键快速复制或粘贴到当前应用。
 
-[访问官网](https://supersent-website.pages.dev/) · [下载最新正式版](https://github.com/SilnoGM/SuperSent-Releases/releases/latest) · [查看 v1.3.1 发布说明](https://github.com/SilnoGM/SuperSent-Releases/releases/tag/v1.3.1) · [反馈问题](https://github.com/SilnoGM/SuperSent-Releases/issues)
+[访问官网](https://supersent-website.pages.dev/) · [下载最新正式版](https://github.com/SilnoGM/SuperSent-Releases/releases/latest) · [查看 v1.3.2 发布说明](https://github.com/SilnoGM/SuperSent-Releases/releases/tag/v1.3.2) · [反馈问题](https://github.com/SilnoGM/SuperSent-Releases/issues)
 
 ## 当前版本
 
-当前正式版为 **SuperSent v1.3.1**：macOS Build 10，Windows Build 3。
+当前正式版为 **SuperSent v1.3.2**：macOS Build 11，Windows Build 4。
 
-SuperSent v1.3.1 集中修复两个平台的实机问题：macOS 恢复标准文本编辑快捷键；Windows 修复品牌图标和媒体预览，并新增可选择安装位置的 MSI。两个平台同时优化了滚动条样式。
+SuperSent v1.3.2 分别修复两个平台的更新与启动体验：macOS 版本历史进入官网完整时间线，Windows 重复启动时复用已经运行的单实例。
 
 ## 下载与安装
 
 ### macOS
 
-1. 下载 [SuperSent-1.3.1.dmg](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.3.1/SuperSent-1.3.1.dmg)。
+1. 下载 [SuperSent-1.3.2.dmg](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.3.2/SuperSent-1.3.2.dmg)。
 2. 打开 DMG，将 `SuperSent.app` 拖入 `Applications`。
 3. 从“应用程序”启动；如需自动粘贴，再按系统提示授予辅助功能权限。
 
@@ -23,39 +23,39 @@ macOS 安装包已使用 Apple Developer ID 签名、通过 Apple 公证并装�
 DMG SHA-256：
 
 ```text
-5eb051b3d896045477501326b51c5e7ac016f67fd7318bc9e8911dfb2ea05e39
+fc93b7a5a51055d0747c90f9d7a52e0ae706d181c9e5751d98fb7b8afb34e51d
 ```
 
 ### Windows
 
-- 推荐安装（可选择安装位置）：[SuperSent-1.3.1-windows-x64-Setup.msi](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.3.1/SuperSent-1.3.1-windows-x64-Setup.msi)
-- 一键安装：[SuperSent-1.3.1-windows-x64-Setup.exe](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.3.1/SuperSent-1.3.1-windows-x64-Setup.exe)
-- 便携包：[SuperSent-1.3.1-windows-x64-Portable.zip](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.3.1/SuperSent-1.3.1-windows-x64-Portable.zip)
+- 推荐安装（可选择安装位置）：[SuperSent-1.3.2-windows-x64-Setup.msi](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.3.2/SuperSent-1.3.2-windows-x64-Setup.msi)
+- 一键安装：[SuperSent-1.3.2-windows-x64-Setup.exe](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.3.2/SuperSent-1.3.2-windows-x64-Setup.exe)
+- 便携包：[SuperSent-1.3.2-windows-x64-Portable.zip](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.3.2/SuperSent-1.3.2-windows-x64-Portable.zip)
 
 Windows 安装包当前未进行代码签名。首次运行时，Windows 可能显示 SmartScreen 或“未知发布者”提示；请只从本仓库下载，并在运行前核对 SHA-256。SHA-256 可以证明下载文件与发布文件一致，但不能证明发布者身份。
 
 MSI SHA-256：
 
 ```text
-21a7ed29712131164bfcb2cc1d4c9409be68788bd24872785581f5317e1359f6
+1f62393bd2757517998b0e2e4db39aad1340b09a170691a98e475a9c3740e386
 ```
 
 一键 Setup SHA-256：
 
 ```text
-e084318aafbf2cf2c12ddfa0edd30abd85030139019c4d351a818805850d4fd8
+88af34834e956da7059bf1afb98972c7e3d3689fa5c881cf70ffe3fbf5f50e65
 ```
 
 Portable SHA-256：
 
 ```text
-60aca04d5470e811694ff42f5386849a1e9f03d33cfce6e6a5db29f13eea9b58
+69c8e9dea80ff0865e47fd88aabf7effb32ff228690a51fe6e6c8046f1ebb387
 ```
 
-完整校验列表见 [SHA256SUMS](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.3.1/SHA256SUMS)。Windows 用户也可以执行：
+完整校验列表见 [SHA256SUMS](https://github.com/SilnoGM/SuperSent-Releases/releases/download/v1.3.2/SHA256SUMS)。Windows 用户也可以执行：
 
 ```powershell
-Get-FileHash "$HOME\Downloads\SuperSent-1.3.1-windows-x64-Setup.msi" -Algorithm SHA256
+Get-FileHash "$HOME\Downloads\SuperSent-1.3.2-windows-x64-Setup.msi" -Algorithm SHA256
 ```
 
 ## 主要功能
